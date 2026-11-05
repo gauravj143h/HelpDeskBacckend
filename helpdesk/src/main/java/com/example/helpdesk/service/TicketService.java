@@ -120,10 +120,7 @@ public class TicketService {
         TicketEntity ticket = ticketRepo.findById(id)
                 .orElseThrow(() -> new ResourseNotfoundException("Ticket not found with id: " + id));
 
-        // update only the editable fields
-        ticket.setTitle(dto.getTitle());
-        ticket.setDescription(dto.getDescription());
-        ticket.setPriority(dto.getPriority());
+        ticket.setStatus(dto.getStatus());
 
         TicketEntity saved = ticketRepo.save(ticket);
         return EntityToDto(saved);
