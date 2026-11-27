@@ -1,5 +1,5 @@
 package com.example.helpdesk.config;
-
+import org.springframework.security.config.Customizer;
 
 import com.example.helpdesk.security.jwtFilter;
 import org.springframework.context.annotation.Bean;
@@ -22,6 +22,7 @@ public class SecurityConfig {
     @Bean
     public SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
         http
+                .cors(Customizer.withDefaults())
                 .csrf(csrf -> csrf.disable())
                 .authorizeHttpRequests(auth -> auth
                         .requestMatchers(HttpMethod.OPTIONS, "/**").permitAll()  // ← allow ALL preflight requests

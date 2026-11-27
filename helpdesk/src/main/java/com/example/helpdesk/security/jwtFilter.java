@@ -29,7 +29,6 @@ public class jwtFilter extends OncePerRequestFilter {
 
         // 1. read the Authorization header
         String authHeader = request.getHeader("Authorization");
-
         // 2. if there's a Bearer token, process it
         if (authHeader != null && authHeader.startsWith("Bearer ")) {
             String token = authHeader.substring(7);   // strip "Bearer "

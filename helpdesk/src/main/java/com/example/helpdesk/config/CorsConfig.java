@@ -12,7 +12,7 @@ public class CorsConfig implements WebMvcConfigurer {
         registry.addMapping("/api/**")                       // all your API paths
                 .allowedOrigins("http://localhost:5173",
                         "http://localhost:5174")      // allow BOTH Vite ports
-                .allowedMethods("GET", "POST", "PUT", "PATCH", "DELETE")
+                .allowedMethods("GET", "POST", "PUT", "PATCH", "DELETE","OPTIONS")
                 .allowedHeaders("*");
     }
 }
